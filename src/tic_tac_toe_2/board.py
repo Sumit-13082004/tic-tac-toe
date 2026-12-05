@@ -13,6 +13,16 @@ WIN_LINES = [
     [2, 4, 6]   # Diagonal
 ]
 
+def is_draw(board):
+    for combination in WIN_LINES:
+        values = [board[i] for i in combination]
+
+        if "0" not in values:
+            return False
+        
+        if "X" not in values:
+            return False
+    return True
 
 def new_board():
     return [str(i) for i in range(1, 10)]

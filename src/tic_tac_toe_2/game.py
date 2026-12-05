@@ -1,6 +1,6 @@
 """The turn loop: ties the board, the display and player input together."""
 
-from tic_tac_toe_2.board import PLAYERS, is_free, is_full, new_board, place, winner
+from tic_tac_toe_2.board import PLAYERS, is_free, is_full, new_board, place, winner, is_draw
 from tic_tac_toe_2.display import clear_screen, print_board, print_message
 
 
@@ -40,6 +40,10 @@ def play():
             print_message(f"Player {mark} wins!")
             return
 
+        if is_draw(board):
+            print_board(board)
+            print_message("It's a draw!")
+            return
         # Switch turns
         current_player = current_player ^ 1  # Toggle between 0 and 1
 
